@@ -85,27 +85,123 @@
     "summary": "Demand intelligence platform: 411M+ e-commerce events (PySpark, Kafka, Airflow); SASRec → Two-Tower → XGBoost recommender (AUC 0.9883), demand forecasting at 9.44% WMAPE."
   },
   {
-    "id": "nexus",
+    "id": "driftgate",
     "order": 2,
     "category": "AI & Machine Learning",
+    "title": "DriftGate — Release Gate for Self-Hosted LLM Serving",
+    "intro": "Release gate for self-hosted llama.cpp serving on AWS that catches serving-stack changes which silently alter model behavior, and blocks or rolls them back before they ship.",
+    "highlights": [
+      "Catches serving-stack changes that silently alter model behavior: re-quantized weights, KV-cache quantization, system prompt, tool-call template, context window, threads, engine version.",
+      "Laptop study: 7 of 9 injected faults caught, 0 of 10 A/A false alarms.",
+      "AWS pipeline: CodeCommit → EventBridge → Lambda orchestrator → EC2 build via SSM → SNS approval → CodeDeploy rolling deploy to 2 EC2 behind an ALB, with CloudWatch-alarm rollback.",
+      "Recorded run blocked a re-quantized model at build and auto-rolled back a KV-cache change when validation failed. ECE 528 Cloud Computing project."
+    ],
+    "tools": [
+      "Python",
+      "llama.cpp",
+      "AWS Lambda",
+      "EC2",
+      "CodeDeploy",
+      "EventBridge",
+      "CloudWatch",
+      "Prometheus",
+      "Grafana"
+    ],
+    "github": "https://github.com/sankalp-rajeev/DriftGate",
+    "year": 2026,
+    "summary": "Release gate for llama.cpp serving on AWS: caught 7 of 9 injected serving faults with 0 of 10 false alarms, and blocked or auto-rolled back bad changes in a recorded deploy."
+  },
+  {
+    "id": "nof1",
+    "order": 3,
+    "category": "AI & Machine Learning",
+    "title": "Nof1 — Conversational N-of-1 Experiment Agent",
+    "intro": "Conversational agent that turns a chat about symptoms into a timeline, finds possible lagged patterns with deterministic statistics and runs a 14-day on/off test; code owns state and math, the LLM only extracts and phrases.",
+    "highlights": [
+      "Offline evaluation: 7.58% null false positives (31/409) and 86.96% strong-effect recall (120/138).",
+      "Typed LLM extraction scored 0.875 micro-F1 on a synthetic cohort.",
+      "Safety gate, fixed escalation and output guard; blind safety probes were folded into regression fixtures.",
+      "Next.js chat + FastAPI + Postgres on Google Cloud Run. Not medical advice."
+    ],
+    "tools": [
+      "Python",
+      "FastAPI",
+      "Next.js",
+      "PostgreSQL",
+      "Google Cloud Run",
+      "LLM evaluation"
+    ],
+    "github": "https://github.com/sankalp-rajeev/Nof1",
+    "year": 2026,
+    "summary": "Turns a chat about symptoms into a timeline, finds possible lagged patterns with deterministic stats and runs a 14-day on/off test; code owns state and math, the LLM only extracts and phrases."
+  },
+  {
+    "id": "chargeplan",
+    "order": 4,
+    "category": "AI & Machine Learning",
+    "title": "ChargePlan",
+    "intro": "EV charging-aware route optimizer (CIS 505, with Shannon Mendonca). My label-setting optimizer matched an exact solver on all 200 test graphs and gave a median 13.4% faster trips than the farthest-reachable-charger baseline; A* expanded a median 17.2% fewer states.",
+    "highlights": [],
+    "tools": [
+      "Python"
+    ],
+    "github": "https://github.com/sankalp-rajeev/ChargePlan",
+    "year": 2026,
+    "hidden": true
+  },
+  {
+    "id": "faersight",
+    "order": 5,
+    "category": "AI & Machine Learning",
+    "title": "FAERSight",
+    "intro": "Statin drug-safety signal mining on 385,288 FDA FAERS reports: WEKA Apriori rules vs. PRR/ROR disproportionality.",
+    "highlights": [],
+    "tools": [
+      "Python",
+      "WEKA"
+    ],
+    "github": "https://github.com/sankalp-rajeev/FAERSight",
+    "year": 2026,
+    "hidden": true
+  },
+  {
+    "id": "agenttxn",
+    "order": 6,
+    "category": "AI & Machine Learning",
+    "title": "AgentTxn",
+    "intro": "Semantic concurrency runtime for tool-using agents; a pre-set gate showed a simpler baseline fix matched it, so I stopped and documented why.",
+    "highlights": [],
+    "tools": [
+      "Python"
+    ],
+    "github": "https://github.com/sankalp-rajeev/AgentTxn",
+    "year": 2026,
+    "hidden": true
+  },
+  {
+    "id": "nexus",
+    "order": 7,
+    "category": "AI & Machine Learning",
     "title": "Nexus",
-    "intro": "LLMOps reliability platform that detects agent failures, diagnoses root causes, proposes structured repairs, and re-evaluates fixes in a closed feedback loop.",
+    "intro": "Reliability layer for LLM agents: detects failures from traces, lets an LLM propose a fix, and promotes it only if it passes repair, held-out and regression checks.",
     "highlights": [
       "Streams execution traces through Kafka across an 11-service architecture.",
       "Detects hallucination, context bleed, plan drift, tool misfires, and repetitive-loop failures.",
       "Uses LangGraph for root-cause diagnosis and prompt/configuration repair.",
-      "Re-evaluates repaired runs with DeepEval and MLflow in under 90 seconds."
+      "Promotes an LLM-proposed fix only if it passes fix, held-out and regression checks: on a sealed test set, 12 of 48 LLM patches broke an already-passing task, and 0 of the gate's 25 promotions failed on fresh seeds."
     ],
     "tools": [
-      "LangGraph",
-      "Kafka",
+      "Python",
       "FastAPI",
-      "MLflow",
-      "DeepEval",
-      "Docker"
+      "Kafka",
+      "PostgreSQL",
+      "LangGraph",
+      "OpenTelemetry",
+      "Docker",
+      "Next.js"
     ],
-    "github": "https://github.com/sankalp-rajeev/nexus",
-    "featured": 1,
+    "github": "https://github.com/sankalp-rajeev/Nexus",
+    "featured": 2,
     "tagline": "Agent observability and self-healing platform.",
     "figure": {
       "value": "0.29 → 0.96",
@@ -125,7 +221,7 @@
   },
   {
     "id": "codemind",
-    "order": 3,
+    "order": 8,
     "category": "AI & Machine Learning",
     "title": "CodeMind",
     "intro": "Code intelligence platform combining hybrid retrieval, multi-agent analysis, and QLoRA-based automated test generation.",
@@ -152,7 +248,7 @@
   },
   {
     "id": "smriti",
-    "order": 4,
+    "order": 9,
     "category": "AI & Machine Learning",
     "title": "Smriti",
     "intro": "Offline maternal-health visit copilot using an on-device LLM and local retrieval to generate reviewed, cited visit records without cloud connectivity.",
@@ -190,7 +286,7 @@
   },
   {
     "id": "multimodal-document-q-a",
-    "order": 5,
+    "order": 10,
     "category": "AI & Machine Learning",
     "title": "Multimodal Document Q&A",
     "intro": "Ablation study of text, layout, and visual signals for document understanding using BERT and LayoutLMv3.",
@@ -217,7 +313,7 @@
   },
   {
     "id": "meetingmind-ai",
-    "order": 6,
+    "order": 11,
     "category": "AI & Machine Learning",
     "title": "MeetingMind AI",
     "intro": "Multimodal meeting-intelligence system combining speech, speaker, face, OCR, and LLM pipelines behind a FastAPI backend deployed on Google Cloud Run.",
@@ -246,7 +342,7 @@
   },
   {
     "id": "repository-health-predictor",
-    "order": 7,
+    "order": 12,
     "category": "AI & Machine Learning",
     "title": "Repository Health Predictor",
     "intro": "ML-based risk assessment tool for open-source repositories using repository activity, contributor behavior, and commit trends.",
@@ -272,7 +368,7 @@
   },
   {
     "id": "apertureai",
-    "order": 8,
+    "order": 13,
     "category": "Computer Vision",
     "title": "ApertureAI — Industrial Surface Defect Inspection",
     "intro": "Industrial visual-inspection platform combining defect classification, explainability, inference optimization, and process-drift monitoring.",
@@ -300,7 +396,7 @@
   },
   {
     "id": "ai-powered-adaptive-cruise-control",
-    "order": 9,
+    "order": 14,
     "category": "Computer Vision",
     "title": "AI-Powered Adaptive Cruise Control",
     "intro": "Full ACC system in CARLA simulator using reinforcement learning.",
@@ -325,7 +421,7 @@
   },
   {
     "id": "stereo-visual-slam-in-carla",
-    "order": 10,
+    "order": 15,
     "category": "Computer Vision",
     "title": "Stereo Visual SLAM in CARLA",
     "intro": "Real-time 3D trajectory mapping with stereo vision.",
@@ -350,7 +446,7 @@
   },
   {
     "id": "image-caption-generation",
-    "order": 11,
+    "order": 16,
     "category": "Computer Vision",
     "title": "Image Caption Generation",
     "intro": "CNN-LSTM architecture for generating image descriptions.",
@@ -369,13 +465,13 @@
       "LSTM"
     ],
     "paperLink": "/reports/FinalReport.pdf",
-    "github": "https://github.com/srajeev234/ece5831-2024-final-project",
+    "github": "https://github.com/sankalp-rajeev/caption-generator_lstm",
     "year": 2024,
     "hidden": true
   },
   {
     "id": "cardiosync",
-    "order": 12,
+    "order": 17,
     "category": "Embedded Systems",
     "title": "CardioSync — Two-Agent Cardiac Monitor",
     "intro": "Real-time cardiac monitoring firmware on a custom cooperative RTOS, where two sensing agents must reach consensus before an alert fires.",
@@ -402,7 +498,7 @@
   },
   {
     "id": "rt-mdaq",
-    "order": 13,
+    "order": 18,
     "category": "Embedded Systems",
     "title": "RT-MDAQ — Multi-Rate Data Acquisition Simulator",
     "intro": "Foreground/background real-time simulator in C11 with rate-monotonic scheduling and explicit priority-inversion instrumentation.",
@@ -426,7 +522,7 @@
   },
   {
     "id": "trafficcontroller",
-    "order": 14,
+    "order": 19,
     "category": "Embedded Systems",
     "title": "TrafficController — Mini Real-Time Kernel",
     "intro": "C++17 mini real-time kernel driving a simulated smart traffic intersection, built so scheduling and timing behavior stay measurable.",
@@ -449,7 +545,7 @@
   },
   {
     "id": "unit-genie",
-    "order": 15,
+    "order": 20,
     "category": "App Development",
     "title": "Unit Genie",
     "intro": "Mobile unit conversion app with admin dashboard.",
@@ -475,7 +571,7 @@
   },
   {
     "id": "social-media-photo-share-app",
-    "order": 16,
+    "order": 21,
     "category": "App Development",
     "title": "Social Media Photo Share App",
     "intro": "Full-stack social platform for multimedia sharing.",
@@ -496,7 +592,7 @@
   },
   {
     "id": "nasa-exoplanet-visualization",
-    "order": 17,
+    "order": 22,
     "category": "Data Visualization",
     "title": "NASA Exoplanet Visualization",
     "intro": "Interactive exploration of NASA exoplanet data.",
@@ -517,7 +613,7 @@
   },
   {
     "id": "car-performance-dashboard",
-    "order": 18,
+    "order": 23,
     "category": "Data Visualization",
     "title": "Car Performance Dashboard",
     "intro": "Multi-dimensional automotive data exploration.",
@@ -538,14 +634,17 @@
   },
   {
     "id": "trust-but-verify",
-    "order": 19,
+    "order": 24,
     "category": "AI & Machine Learning",
     "title": "Trust but Verify",
     "subtitle": "Research verifier for LLM-generated code repairs on SWE-bench Verified",
-    "intro": "Building a Docker-isolated evaluation pipeline for LLM-generated software repairs on SWE-bench Verified, combining integrity checks, regression tests, static analysis, and issue-derived reproduction tests with 840+ automated tests.",
+    "intro": "Oracle-blind verifier that accepts, flags or rejects LLM-generated SWE-bench Verified patches using integrity checks, existing regression tests, static analysis and reproduction tests frozen before the patch is seen, all in network-isolated Docker.",
     "highlights": [
-      "Building a Docker-isolated evaluation pipeline for LLM-generated software repairs on SWE-bench Verified, combining integrity checks, regression tests, static analysis, and issue-derived reproduction tests with 840+ automated tests.",
-      "A pre-registered audit halted an early study run after detecting environment leakage in 8 of 50 audited tasks; added container masking and integrity checks before restarting the experiment."
+      "On 265 labelled SWE-bench Verified patches from Claude Sonnet 4, Gemini 2.5 Flash and GPT-4.1-mini (mini-SWE-agent), 84.5% of accepted patches were correct (95% CI 73.1–91.6%) against a 43.0% base rate, with a 6.0% false-accept rate.",
+      "Held-out batch: 93.1% of accepts correct vs. a 45.8% base rate.",
+      "Ablations: forcing the reproduction or regression tests to pass raises the false-accept rate from 6.0% to 19.2% and 17.9%.",
+      "A pre-registered audit of an earlier 100-task study caught agents reading newer package copies baked into prebuilt images (8 of 50 tasks); the study was halted, container masking and integrity checks were added, and all 100 tasks were rerun.",
+      "Per-module test isolation, retries and time budgets raised conclusive verdicts from 31 to 58 of 83 tasks; backed by 1,100+ unit tests."
     ],
     "tools": [
       "Python",
@@ -555,11 +654,11 @@
       "Static Analysis",
       "LLM Evaluation"
     ],
-    "featured": 2,
+    "featured": 1,
     "tagline": "Research verifier for LLM-generated code repairs on SWE-bench Verified.",
     "figure": {
-      "value": "87%",
-      "label": "of accepted patches correct (47/54, 100 tasks)"
+      "value": "84.5%",
+      "label": "of accepted patches correct vs. a 43% base rate (265 patches)"
     },
     "stack": [
       "Python",
@@ -567,6 +666,8 @@
       "pytest",
       "static analysis"
     ],
-    "placeholder": "Pipeline diagram coming"
+    "image": "/assets/projects/trust-but-verify.svg",
+    "github": "https://github.com/sankalp-rajeev/cis695-agent-reliability",
+    "year": 2026
   }
 ]

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" width="800" height="500" role="img" aria-labelledby="title desc">
+  <title id="title">Trust but Verify pipeline</title>
+  <desc id="desc">An LLM patch goes through four checks (integrity checks, regression tests, static checks, frozen reproduction tests) inside network-isolated Docker, and the verifier then accepts, flags or rejects it.</desc>
+  <!-- Standalone copy of src/components/PipelineDiagram.astro (wide layout), in the site's light and dark tokens. -->
+  <style>
+    .bg { fill: #f4f1ea; }
+    .box { fill: #faf8f3; stroke: rgb(29 27 24 / 0.32); stroke-width: 1; }
+    .dock { fill: none; stroke: rgb(29 27 24 / 0.32); stroke-width: 1; stroke-dasharray: 4 4; }
+    .ln { fill: none; stroke: #655f55; stroke-width: 1.2; }
+    .head { fill: #655f55; }
+    text { font-family: Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .t { fill: #1d1b18; font-size: 12.5px; }
+    .t3 { fill: #655f55; font-size: 12px; }
+    .acc.box { stroke: #b83e0b; stroke-width: 1.4; }
+    text.acc { fill: #b83e0b; font-weight: 500; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #161513; }
+      .box { fill: #1c1a18; stroke: rgb(236 230 218 / 0.3); }
+      .dock { stroke: rgb(236 230 218 / 0.3); }
+      .ln { stroke: #958d80; }
+      .head { fill: #958d80; }
+      .t { fill: #ece6da; }
+      .t3 { fill: #958d80; }
+      .acc.box { stroke: #f2784a; }
+      text.acc { fill: #f2784a; }
+    }
+  </style>
+  <defs>
+    <marker id="pa" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" class="head"/></marker>
+  </defs>
+  <rect class="bg" width="400" height="250"/>
+
+  <rect class="box" x="8" y="101" width="72" height="50" rx="6"/>
+  <text class="t" x="44" y="130" text-anchor="middle">LLM patch</text>
+  <path class="ln" d="M80 126 L 102 126" marker-end="url(#pa)"/>
+
+  <rect class="dock" x="104" y="8" width="196" height="236" rx="10"/>
+  <text class="t3" x="202" y="27" text-anchor="middle">Network-isolated Docker</text>
+  <rect class="box" x="118" y="40" width="168" height="38" rx="6"/>
+  <text class="t" x="202" y="63" text-anchor="middle">Integrity checks</text>
+  <rect class="box" x="118" y="90" width="168" height="38" rx="6"/>
+  <text class="t" x="202" y="113" text-anchor="middle">Regression tests</text>
+  <rect class="box" x="118" y="140" width="168" height="38" rx="6"/>
+  <text class="t" x="202" y="163" text-anchor="middle">Static checks</text>
+  <rect class="box" x="118" y="190" width="168" height="38" rx="6"/>
+  <text class="t" x="202" y="213" text-anchor="middle">Frozen reproduction tests</text>
+
+  <path class="ln" d="M300 126 C 312 126, 310 76, 322 76" marker-end="url(#pa)"/>
+  <path class="ln" d="M300 126 L 322 126" marker-end="url(#pa)"/>
+  <path class="ln" d="M300 126 C 312 126, 310 176, 322 176" marker-end="url(#pa)"/>
+  <rect class="box" x="324" y="56" width="68" height="40" rx="6"/>
+  <text class="t" x="358" y="80" text-anchor="middle">Accept</text>
+  <rect class="box" x="324" y="106" width="68" height="40" rx="6"/>
+  <text class="t" x="358" y="130" text-anchor="middle">Flag</text>
+  <rect class="box acc" x="324" y="156" width="68" height="40" rx="6"/>
+  <text class="t acc" x="358" y="180" text-anchor="middle">Reject</text>
+</svg>

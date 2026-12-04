@@ -1,41 +1,107 @@
 ---
 import Ink from './Ink.astro';
+
+const inReview = [
+  {
+    repo: 'LiteLLM',
+    pr: 51974,
+    title: 'Router: stream_ttft_timeout to bound time to first streamed output',
+    status: 'Approved; being merged by BerriAI through #55735 with credit',
+    href: 'https://github.com/BerriAI/litellm/pull/51974',
+  },
+  {
+    repo: 'PyTorch',
+    pr: 205108,
+    title: '[ONNX] Warn when decomposition specializes dynamic input dimensions',
+    status: 'In review',
+    href: 'https://github.com/pytorch/pytorch/pull/205108',
+  },
+  {
+    repo: 'PyTorch',
+    pr: 207205,
+    title: '[sparse] Fix malformed CSR results of masked amax/amin/mean with empty rows or all-False masks',
+    status: 'In review',
+    href: 'https://github.com/pytorch/pytorch/pull/207205',
+  },
+  {
+    repo: 'LlamaIndex',
+    pr: 24042,
+    title: 'Honor memory passed to run() when the Context is reused',
+    status: 'In review',
+    href: 'https://github.com/run-llama/llama_index/pull/24042',
+  },
+];
 ---
 
 <section id="opensource" class="section" aria-labelledby="oss-title">
   <div class="col">
     <h2 id="oss-title" class="h2" data-reveal>Open source</h2>
-    <article class="oss" data-reveal>
-      <div class="head">
-        <h3 class="name">
-          <a class="link" href="https://github.com/dunetrace/dunetrace/pull/85" target="_blank" rel="noopener noreferrer">Dunetrace: agent runtime reliability (Apache-2.0)<span class="sr-only"> pull request #85</span><span aria-hidden="true">&nbsp;↗</span></a>
-        </h3>
-        <p class="meta mono">Merged PR #85 · Nov 2026</p>
-      </div>
-      <p class="text">
-        Built a detector for agent runs that write to memory 3x+ more often than they read it back, end to end: SDK detector, root-cause
-        explanation, calibration harness and tests (~1K lines), reviewed and merged by the maintainers.
-      </p>
-      <Ink
-        class="ink-desk ink-margin"
-        vb="0 0 34 26"
-        par="xMidYMid meet"
-        d="M3 14 C 7 16, 9 20, 12 23 C 15 15, 21 8, 31 3"
-        width={2.8}
-        style="left:calc(100% + 18px);top:6px;width:26px;height:20px;"
-        note="merged"
-        noteStyle="left:32px;top:-1px;--r:-3deg;"
-      />
-    </article>
+    <div class="merged">
+      <article class="oss" data-reveal>
+        <div class="head">
+          <h3 class="name">
+            <a class="link" href="https://github.com/dunetrace/dunetrace/pull/85" target="_blank" rel="noopener noreferrer">Dunetrace: agent runtime reliability (Apache-2.0)<span class="sr-only"> pull request #85</span><span aria-hidden="true">&nbsp;↗</span></a>
+          </h3>
+          <p class="meta mono">Merged PR #85 · Nov 2026 · shipped in v0.6.0</p>
+        </div>
+        <p class="text">
+          Built a detector for agent runs that write to memory 3x+ more often than they read it back, end to end: SDK detector, root-cause
+          explanation, calibration harness and tests (~1K lines), reviewed and merged by the maintainers.
+        </p>
+        <Ink
+          class="ink-desk ink-margin"
+          vb="0 0 34 26"
+          par="xMidYMid meet"
+          d="M3 14 C 7 16, 9 20, 12 23 C 15 15, 21 8, 31 3"
+          width={2.8}
+          style="left:calc(100% + 18px);top:6px;width:26px;height:20px;"
+          note="merged"
+          noteStyle="left:32px;top:-1px;--r:-3deg;"
+        />
+      </article>
+
+      <article class="oss" data-reveal>
+        <div class="head">
+          <h3 class="name">
+            <a class="link" href="https://github.com/lfnovo/open-notebook/pull/1539" target="_blank" rel="noopener noreferrer">open-notebook (~42K stars)<span class="sr-only"> pull request #1539</span><span aria-hidden="true">&nbsp;↗</span></a>
+          </h3>
+          <p class="meta mono">Merged PR #1539 · Nov 2026</p>
+        </div>
+        <p class="text">
+          Database-layer cleanup: removed the unused <code class="mono">ignore_duplicates</code> parameter from <code class="mono">repo_insert</code>;
+          merged by the maintainer.
+        </p>
+      </article>
+    </div>
+
+    <h3 class="sub" data-reveal>In review</h3>
+    <ul class="review" data-reveal>
+      {inReview.map((r) => (
+        <li>
+          <a class="link rt" href={r.href} target="_blank" rel="noopener noreferrer">{r.title}<span class="sr-only">, {r.repo} pull request #{r.pr}</span><span aria-hidden="true">&nbsp;↗</span></a>
+          <p class="rm mono"><span class="repo">{r.repo} #{r.pr}</span> · {r.status}</p>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
 
 <style>
+  .merged { display: grid; gap: var(--s-5); }
   .oss { position: relative; }
-  .head { display: flex; justify-content: space-between; gap: var(--s-3); align-items: baseline; flex-wrap: wrap; }
-  .name { margin: 0; font-family: var(--font-serif); font-optical-sizing: auto; font-size: var(--fs-title); font-weight: 500; line-height: 1.25; }
+  /* Meta sits under the title so both merged items line up, whatever the meta's length. */
+  .head { display: flex; flex-direction: column; gap: 6px; }
+  .name { margin: 0; font-family: var(--font-serif); font-optical-sizing: auto; font-size: var(--fs-title); font-weight: 500; line-height: 1.25; overflow-wrap: anywhere; }
   .name .link { text-decoration-color: transparent; }
   .name .link:hover { text-decoration-color: var(--accent); }
   .meta { margin: 0; font-size: var(--fs-mono); color: var(--text-2); }
   .text { margin: var(--s-2) 0 0; max-width: 58ch; font-size: var(--fs-label); line-height: 1.65; color: var(--text); }
+  .text code { font-size: 0.92em; overflow-wrap: anywhere; }
+
+  .sub { margin: var(--s-8) 0 var(--s-2); font-family: var(--font-serif); font-optical-sizing: auto; font-size: var(--fs-title); font-weight: 500; }
+  .review { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+  .review li { padding-block: 12px; border-top: 1px solid var(--line); min-width: 0; }
+  .rt { font-size: var(--fs-label); line-height: 1.5; overflow-wrap: anywhere; }
+  .rm { margin: 4px 0 0; font-size: var(--fs-mono); line-height: 1.5; color: var(--text-3); overflow-wrap: anywhere; }
+  .rm .repo { color: var(--text-2); }
 </style>

@@ -2,18 +2,20 @@
 // src/data/contributions.json. Runs before `astro build`.
 //
 // Token: GITHUB_TOKEN (env). Never fails the build: if the token is missing or the API errors, the committed
-// snapshot is used as-is and a warning is logged.
+// snapshot is used as-is and a warning is logged. Set CONTRIB_STRICT=1 (the weekly refresh workflow does) to exit 1
+// instead, so a failed refresh shows up as a failed run.
 import fs from 'node:fs';
 import path from 'node:path';
 
 const USER = 'sankalp-rajeev';
 const OUT = path.resolve('src/data/contributions.json');
+const STRICT = Boolean(process.env.CONTRIB_STRICT);
 const warn = (m) => console.warn(`\n[contributions] WARNING: ${m}\n[contributions] Using the committed snapshot (src/data/contributions.json).\n`);
 
 const token = process.env.GITHUB_TOKEN;
 if (!token) {
   warn('GITHUB_TOKEN is not set.');
-  process.exit(0);
+  process.exit(STRICT ? 1 : 0);
 }
 
 const LEVELS = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
@@ -51,5 +53,6 @@ try {
   console.log(`[contributions] Wrote ${years.length} year(s) for ${USER}: ${years.map((y) => `${y.year}=${y.total}`).join(', ')}`);
 } catch (e) {
   warn(`Could not fetch contributions (${e.message}).`);
+  process.exit(STRICT ? 1 : 0);
 }
 process.exit(0);

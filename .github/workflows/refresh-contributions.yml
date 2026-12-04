@@ -1,0 +1,47 @@
+# Refreshes the GitHub contribution snapshot (src/data/contributions.json) every Monday and commits it.
+# The push to main triggers Render's auto-deploy, so the Activity graph on the live site stays current.
+#
+# Token: add a repo secret CONTRIBUTIONS_TOKEN (fine-grained PAT, no repo permissions needed) so private
+# contributions are counted. Without it, the workflow's built-in token is used, which only sees public activity.
+name: Refresh contributions
+
+on:
+  schedule:
+    - cron: '0 6 * * 1' # Mondays 06:00 UTC (scheduled runs only fire from the default branch)
+  workflow_dispatch: # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-contributions
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      # The script uses only Node built-ins, so no npm install is needed.
+      - name: Fetch contributions
+        run: node scripts/fetch-contributions.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.CONTRIBUTIONS_TOKEN || github.token }}
+          CONTRIB_STRICT: '1'
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- src/data/contributions.json; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/contributions.json
+          git commit -m "chore: refresh GitHub contributions snapshot"
+          git push
