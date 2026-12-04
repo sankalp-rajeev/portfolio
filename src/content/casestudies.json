@@ -1,5 +1,29 @@
 [
   {
+    "id": "trust-but-verify",
+    "label": "Research · Fall 2026 · Graduate Research Assistant, UM–Dearborn",
+    "oneLine": "Research verifier for LLM-generated code repairs on SWE-bench Verified.",
+    "figures": [
+      { "value": "84.5%", "label": "of accepted patches correct, vs. a 43% base rate (265 patches, 3 models)" },
+      { "value": "93% vs 46%", "label": "on the held-out batch" },
+      { "value": "6% → 18–19%", "label": "false-accept rate when reproduction or regression tests are removed" }
+    ],
+    "problem": [
+      "Judging whether an AI agent's code fix is correct usually needs hidden tests, and real repositories don't have them."
+    ],
+    "built": [
+      "An oracle-blind verifier that accepts, flags or rejects LLM-generated SWE-bench Verified patches using existing regression tests, static analysis and reproduction tests frozen before the patch is seen, all in network-isolated Docker."
+    ],
+    "results": [
+      "On 265 labelled SWE-bench Verified patches from Claude Sonnet 4, Gemini 2.5 Flash and GPT-4.1-mini (mini-SWE-agent), 84.5% of the patches the verifier accepted were correct (95% CI 73.1–91.6%), against a 43.0% base rate, with a 6.0% false-accept rate.",
+      "The result held on a held-out batch: 93.1% of accepts correct vs. a 45.8% base rate.",
+      "Ablations show the reproduction and regression tests carry the verifier: forcing either to pass raises the false-accept rate from 6.0% to 19.2% and 17.9%.",
+      "An earlier 100-task study had accepted patches correct 87% of the time (47/54). A pre-registered audit there caught agents reading newer package copies baked into prebuilt images (8 of 50 tasks); I halted the study, added container masking and integrity checks, and reran all 100 tasks.",
+      "Rebuilding test execution with per-module isolation, retries and time budgets raised conclusive verdicts from 31 to 58 of 83 tasks. Existing tests caught only 1 of 14 incorrect patches, and SWE-bench's archived grades were bound to the wrong patch on 9 of 83 tasks. Backed by 1,100+ unit tests."
+    ],
+    "stack": ["Python", "Docker", "pytest", "Static analysis", "SWE-bench"]
+  },
+  {
     "id": "nexus",
     "label": "2026",
     "oneLine": "Agent observability and self-healing platform: detects failures from traces, proposes a fix, and promotes it only if it passes the checks.",
@@ -19,29 +43,6 @@
       "On NexusBench (716 traces, 5 injected failure types, rule-derived labels, 72/72 hand-checked), macro recall rose from 0.29 to 0.96 on a sealed 357-trace test split; live false alerts on normal traces fell from 118/118 to 1/118."
     ],
     "stack": ["FastAPI", "Kafka", "LangGraph", "OpenTelemetry"]
-  },
-  {
-    "id": "trust-but-verify",
-    "label": "Ongoing research · Fall 2026 · Graduate Research Assistant, UM–Dearborn",
-    "oneLine": "Research verifier for LLM-generated code repairs on SWE-bench Verified.",
-    "figures": [
-      { "value": "87%", "label": "of accepted patches correct (47/54, 100 tasks)" },
-      { "value": "31 → 58", "label": "conclusive verdicts out of 83 tasks" },
-      { "value": "1 of 14", "label": "incorrect patches caught by existing tests" }
-    ],
-    "problem": [
-      "Judging whether an AI agent's code fix is correct usually needs hidden tests, and real repositories don't have them."
-    ],
-    "built": [
-      "An oracle-blind verifier that accepts, flags or rejects LLM-generated SWE-bench Verified patches using existing regression tests, static analysis and reproduction tests frozen before the patch is seen, all in network-isolated Docker."
-    ],
-    "results": [
-      "Over 100 tasks, accepted patches were correct 87% of the time (47/54).",
-      "A pre-registered audit caught agents reading newer package copies baked into prebuilt images (8 of 50 tasks); I halted the study, added container masking and integrity checks, and reran all 100 tasks.",
-      "Rebuilding test execution with per-module isolation, retries and time budgets raised conclusive verdicts from 31 to 58 of 83 tasks (95% of 37.6K selected test runs now return a result).",
-      "The study also showed existing tests catch only 1 of 14 incorrect patches, and that SWE-bench's archived grades were bound to the wrong patch on 9 of 83 tasks. Backed by 1,100+ unit tests."
-    ],
-    "stack": ["Python", "Docker", "pytest", "Static analysis", "SWE-bench"]
   },
   {
     "id": "contractrelay",
