@@ -3,13 +3,6 @@ import Ink from './Ink.astro';
 
 const inReview = [
   {
-    repo: 'LiteLLM',
-    pr: 51974,
-    title: 'Router: stream_ttft_timeout to bound time to first streamed output',
-    status: 'Approved; being merged by BerriAI through #55735 with credit',
-    href: 'https://github.com/BerriAI/litellm/pull/51974',
-  },
-  {
     repo: 'PyTorch',
     pr: 205108,
     title: '[ONNX] Warn when decomposition specializes dynamic input dimensions',
@@ -37,6 +30,19 @@ const inReview = [
   <div class="col">
     <h2 id="oss-title" class="h2" data-reveal>Open source</h2>
     <div class="merged">
+      <article class="oss" data-reveal>
+        <div class="head">
+          <h3 class="name">
+            <a class="link" href="https://github.com/BerriAI/litellm/pull/55735" target="_blank" rel="noopener noreferrer">LiteLLM: AI gateway (~63K stars)<span class="sr-only"> pull request #55735</span><span aria-hidden="true">&nbsp;↗</span></a>
+          </h3>
+          <p class="meta mono">Merged · Dec 2026 · landed via #55735 with my commits</p>
+        </div>
+        <p class="text">
+          Added <code class="mono">stream_ttft_timeout</code> to the router, so a streamed call that sends no first token within the limit times out
+          instead of hanging. Approved by the maintainers and landed by the BerriAI team.
+        </p>
+      </article>
+
       <article class="oss" data-reveal>
         <div class="head">
           <h3 class="name">
